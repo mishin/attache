@@ -159,7 +159,7 @@ try {
         await page.eval(`document.querySelector('.file-row[data-path="src/main/App.kt"] .file-path').click()`);
 
         const preview = await page.eval(`(() => ({
-            open: !document.getElementById('preview-modal').hidden,
+            open: !document.getElementById('split-preview-slot').hidden || !document.getElementById('preview-modal').hidden,
             title: document.getElementById('preview-title').textContent,
             hasKeywords: document.querySelectorAll('#preview-code .tok-keyword').length > 0,
         }))()`);
@@ -227,11 +227,11 @@ try {
 
         const afterSelect = await page.eval(`(() => ({
             text: document.getElementById('prompt-text').value,
-            badge: document.getElementById('prompt-badge').textContent,
+            badge: document.getElementById('prompt-tab-badge').textContent,
             tokens: parseInt(document.getElementById('stat-tokens').textContent.replace(/\\s+/g, ''), 10),
         }))()`);
         truthy(afterSelect.text.includes('Elasticsearch'));
-        truthy(afterSelect.badge.includes('ток.'));
+        truthy(afterSelect.badge.startsWith('~'));
         truthy(afterSelect.tokens > beforeTokens, 'токены инструкции учтены в общей статистике');
 
         // По умолчанию инструкция попадает только в 1-ю часть

@@ -289,7 +289,7 @@ test('renderToc / renderMeta: три варианта оглавления и ш
     truthy(C.renderToc(files, 'tree-list').join('').includes('Files (flat list):\n- app/a.kt\n'));
     const meta = (opts) => C.renderMeta({ note: true, requested: 3, included: 2, skipped: [{ path: 'x.kt', error: 'boom' }], sorting: 'path-asc', tokens: 123, parts: 2, part: 1, from: 1, to: 2, generatedAt: '2026-01-01T00:00:00.000Z', ...opts });
     const text = meta({});
-    truthy(text.startsWith('<bundle_meta>\nAttache v10.0 — a single-file bundle'));
+    truthy(text.startsWith(`<bundle_meta>\nAttache v${C.VERSION} — a single-file bundle`));
     truthy(text.includes('Total files (requested): 3\nFiles included: 2\nFiles skipped (read error): 1\nSorting: path-asc\nEstimated tokens: ~123\nPart: 1 of 2 (files 1-2 of 2)\nGenerated at: 2026-01-01T00:00:00.000Z\nSkipped files (read error):\n- x.kt ::boom\n</bundle_meta>\n\n'));
     falsy(meta({ note: false }).includes('single-file bundle'));
     falsy(meta({ parts: 1, skipped: [] }).includes('Part:'), 'одна часть не подписывается');
