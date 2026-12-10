@@ -1,5 +1,7 @@
 # 💼 Attache
 
+[![CI Tests](https://github.com/mishin/attache/actions/workflows/ci.yml/badge.svg)](https://github.com/mishin/attache/actions/workflows/ci.yml)
+
 **Соберите весь проект в один текстовый файл для нейросети** — Gemini, DeepSeek, ChatGPT, Claude и др.[cite: 1, 2]
 
 Автономное однофайловое веб-приложение без серверов, сборки и внешних зависимостей[cite: 1, 2]. Всё работает локально в браузере: ваши файлы никуда не отправляются[cite: 1, 2].
